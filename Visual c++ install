@@ -1,0 +1,19 @@
+$URL = "https://aka.ms/vc14/vc_redist.x64.exe" 
+$outputPath = "$PSScriptRoot\vc_redist.x64.exe" 
+# Create temp directoru 
+$tempDir = "$PSScriptRoot\Temp" 
+if (-not (Test-Path -Path $tempDir)) 
+{ New-Item -Path $tempDir -ItemType Directory | Out-Null } 
+Write-Host "Downloading file from $url to $outputPath..." 
+try { 
+    Invoke-WebRequest -Uri $url -OutFile $outputPath Write-Host "Download complete." 
+} 
+catch { 
+    Write-Error "Failed to download file: $_" exit 
+} 
+# Run the installer 
+Write-Host "Starting the installer..." 
+# start install 
+Start-Process -FilePath $outputPath -ArgumentList "/S" -Wait 
+Write-Host "Installer process started. Script complete." 
+Remove-Item -Path $outputPath -Force
